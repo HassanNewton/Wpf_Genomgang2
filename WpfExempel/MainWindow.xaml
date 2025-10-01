@@ -1,0 +1,71 @@
+﻿<Window
+    x:Class="WpfExempel.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:WpfExempel"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="MainWindow"
+    Width="800"
+    Height="450"
+    mc:Ignorable="d">
+    <StackPanel x:Name="MainPanel" Margin="20">
+
+        <!--  Namn  -->
+        <TextBlock Text="Namn:" />
+        <TextBox
+            x:Name="NameBox"
+            Margin="0,5,0,10"
+            GotFocus="NameBox_GotFocus"
+            LostFocus="NameBox_LostFocus"
+            Text="Skriv ditt namn"
+            TextChanged="NameBox_TextChanged" />
+
+        <!--  Email  -->
+        <TextBlock Text="E-post:" />
+        <TextBox
+            x:Name="EmailBox"
+            Margin="0,5,0,10"
+            GotFocus="EmailBox_GotFocus"
+            LostFocus="EmailBox_LostFocus"
+            TextChanged="EmailBox_TextChanged" />
+
+        <!--  Stad  -->
+        <TextBlock Text="Stad:" />
+        <ComboBox
+            x:Name="CityBox"
+            Margin="0,5,0,10"
+            SelectionChanged="CityBox_SelectionChanged">
+            <ComboBoxItem>Stockholm</ComboBoxItem>
+            <ComboBoxItem>Göteborg</ComboBoxItem>
+            <ComboBoxItem>Malmö</ComboBoxItem>
+        </ComboBox>
+
+        <!--  Villkor  -->
+        <CheckBox
+            x:Name="TermsBox"
+            Margin="0,10,0,10"
+            Checked="TermsBox_Checked"
+            Content="Jag godkänner villkoren"
+            Unchecked="TermsBox_Unchecked" />
+
+        <!--  Skicka-knapp  -->
+        <Button
+            x:Name="SubmitButton"
+            Width="120"
+            HorizontalAlignment="Center"
+            Click="SubmitButton_Click"
+            Content="Registrera"
+            IsEnabled="False" />
+
+        <!--  Preview  -->
+        <GroupBox Margin="0,20,0,0" Header="Förhandsvisning">
+            <StackPanel>
+                <TextBlock x:Name="PreviewName" />
+                <TextBlock x:Name="PreviewEmail" />
+                <TextBlock x:Name="PreviewCity" />
+            </StackPanel>
+        </GroupBox>
+    </StackPanel>
+</Window>
+
